@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antrim Trading — Informe APB Abril 2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#F5F7FA;color:#414A5B;font-size:14px;line-height:1.5}
+  .header{background:#fff;border-bottom:1px solid #E0E6EF;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+  .header-left h1{font-size:17px;font-weight:600;color:#414A5B}
+  .header-left p{font-size:12px;color:#8A94A6;margin-top:2px}
+  .badge{background:linear-gradient(135deg,#1F9BDE,#2BB5A0);color:#fff;font-size:11px;padding:4px 12px;border-radius:20px;font-weight:500}
+  .container{max-width:1100px;margin:0 auto;padding:24px 32px}
+  .nav{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+  .nav button{font-size:13px;padding:8px 16px;border-radius:8px;border:1px solid #D8E0EC;background:#fff;color:#6B7585;cursor:pointer;transition:all .15s;font-family:inherit}
+  .nav button:hover{border-color:#1F9BDE;color:#1F9BDE}
+  .nav button.active{background:linear-gradient(135deg,#1F9BDE,#2BB5A0);color:#fff;border-color:transparent;font-weight:500}
+  .section{display:none}.section.active{display:block}
+  .metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+  .metric{background:#fff;border:1px solid #E8EFF8;border-radius:10px;padding:16px 18px}
+  .metric .label{font-size:11px;color:#8A94A6;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+  .metric .value{font-size:22px;font-weight:600;color:#414A5B}
+  .metric .sub{font-size:11px;color:#A0AABB;margin-top:3px}
+  .metric.accent{border-top:3px solid #1F9BDE}
+  .card{background:#fff;border:1px solid #E8EFF8;border-radius:10px;padding:20px;margin-bottom:16px}
+  .card-title{font-size:12px;font-weight:600;color:#8A94A6;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:8px 10px;color:#8A94A6;font-weight:500;border-bottom:1px solid #E8EFF8;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  td{padding:8px 10px;color:#414A5B;border-bottom:1px solid #F0F5FB}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+  tr:last-child td{border-bottom:none}
+  tr.total td{font-weight:600;background:#F0F5FB;color:#1F9BDE}
+  tr:hover td{background:#FAFCFF}
+  .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:500}
+  .tag.blue{background:#E6F4FD;color:#1F9BDE}
+  .tag.green{background:#E6F7F5;color:#2BB5A0}
+  .tag.amber{background:#FEF6E6;color:#F0A030}
+  .tag.red{background:#FEEDED;color:#E05050}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .comment{font-size:12px;color:#6B7585;padding:12px 14px;background:#F0F5FB;border-left:3px solid #1F9BDE;border-radius:0 8px 8px 0;margin-top:12px;line-height:1.7}
+  .warn{background:#FEF9EE;border-left-color:#F0A030}
+  .danger{background:#FEEDED;border-left-color:#E05050}
+  .year-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .year-label{font-size:12px;color:#8A94A6;width:36px;flex-shrink:0;font-weight:500}
+  .bar-wrap{flex:1;background:#E8EFF8;border-radius:4px;height:16px;overflow:hidden}
+  .bar{height:100%;border-radius:4px;transition:width .5s ease}
+  .bar-val{font-size:12px;color:#414A5B;min-width:80px;text-align:right;font-weight:500}
+  .roadmap-item{display:flex;align-items:flex-start;gap:14px;padding:12px 14px;background:#F7FAFD;border-radius:8px;margin-bottom:8px;border:1px solid #E8EFF8}
+  .roadmap-year{font-size:18px;font-weight:700;color:#1F9BDE;min-width:52px}
+  .roadmap-text{font-size:13px;color:#414A5B;line-height:1.6}
+  .timeline-wrap{overflow-x:auto}
+  .tl-labels{display:flex;gap:4px;margin-bottom:6px;padding-left:150px}
+  .tl-label{flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500}
+  .tl-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .tl-name{width:142px;font-size:12px;color:#6B7585;flex-shrink:0;text-align:right;padding-right:8px}
+  .tl-track{flex:1;background:#E8EFF8;border-radius:4px;height:22px;position:relative}
+  .tl-bar{position:absolute;height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:500}
+  .dep-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .dep-label{font-size:12px;color:#8A94A6;width:40px;font-weight:500}
+  .dep-track{flex:1;background:#E8EFF8;border-radius:4px;height:18px;position:relative;overflow:hidden}
+  .dep-fill{height:100%;border-radius:4px}
+  .dep-val{font-size:12px;color:#414A5B;min-width:130px;text-align:right}
+  .gap-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+  .gap-table th{background:#F0F5FB;padding:8px 12px;text-align:left;color:#6B7585;font-weight:600;font-size:11px;text-transform:uppercase}
+  .gap-table td{padding:8px 12px;border-bottom:1px solid #F0F5FB;vertical-align:top}
+  .gap-table tr:last-child td{border-bottom:none}
+  .priority{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600}
+  .p-high{background:#FEEDED;color:#C03030}
+  .p-med{background:#FEF6E6;color:#C07020}
+  footer{text-align:center;padding:24px;font-size:11px;color:#A0AABB;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Antrim Trading, S.A. — Agro Playa Blanca</h1>
+    <p>Informe de gestión · Buenaventura, Panamá</p>
+  </div>
+  <span class="badge">Abril 2026</span>
+</div>
+
+<div class="container">
+
+  <div class="nav">
+    <button class="active" onclick="showTab('resumen',this)">Resumen ejecutivo</button>
+    <button onclick="showTab('flujo',this)">Flujo de caja</button>
+    <button onclick="showTab('ventas',this)">Ventas e inventario</button>
+    <button onclick="showTab('deuda',this)">Financiamiento</button>
+    <button onclick="showTab('masterplan',this)">Master plan</button>
+    <button onclick="showTab('alamar',this)">Cronograma Alamar</button>
+    <button onclick="showTab('gaps',this)">⚠ Gaps a resolver</button>
+  </div>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div id="tab-resumen" class="section active">
+    <div class="metric-row">
+      <div class="metric accent">
+        <div class="label">Ingresos totales 2026–2033</div>
+        <div class="value">$128.9M</div>
+        <div class="sub">Flujo acumulado proyectado</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Deuda total actual</div>
+        <div class="value">$8.9M</div>
+        <div class="sub">A cancelar en 2026 (infra + interinos)</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Inventario disponible</div>
+        <div class="value">6 unidades</div>
+        <div class="sub">$3.7M disponible · $8.2M por cobrar</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Flujo libre 2026</div>
+        <div class="value">$84K</div>
+        <div class="sub">Año de cancelación de deuda</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hoja de ruta del proyecto</div>
+      <div class="roadmap-item">
+        <div class="roadmap-year">2026</div>
+        <div class="roadmap-text">Cancelación total de deuda bancaria de infraestructura · Cobros Alamar ($8.1M) como motor principal · Inicio Torre 700, Riverfront y Antara · Flujo libre mínimo ($84K) — año de transición</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-year">2027</div>
+        <div class="roadmap-text">Primera distribución a accionistas · Marina Village 700 + Riverfront MD7 generan flujo · Flujo libre: $8.6M · Flujo acumulado: $8.7M</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-year">2028–30</div>
+        <div class="roadmap-text">Fase madura — Marina Village 600/700/800/900, Antara, Ribera activos · Flujo libre promedio: $13M/año · Acumulado supera $47M en 2030</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-year">2031–33</div>
+        <div class="roadmap-text">Proyectos de largo plazo: MD-2, SF-2, MF-3, MD-5 · Pico de flujo libre en 2033: $38.4M · Flujo acumulado total: $104.9M</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Flujo libre del periodo por año</div>
+      <div style="margin-top:4px">
+        <div class="year-bar"><span class="year-label">2026</span><div class="bar-wrap"><div class="bar" style="width:0.2%;background:#F0A030"></div></div><span class="bar-val">$84K ⚠</span></div>
+        <div class="year-bar"><span class="year-label">2027</span><div class="bar-wrap"><div class="bar" style="width:22%;background:#1F9BDE"></div></div><span class="bar-val">$8.6M</span></div>
+        <div class="year-bar"><span class="year-label">2028</span><div class="bar-wrap"><div class="bar" style="width:32%;background:#1F9BDE"></div></div><span class="bar-val">$12.2M</span></div>
+        <div class="year-bar"><span class="year-label">2029</span><div class="bar-wrap"><div class="bar" style="width:37%;background:#1F9BDE"></div></div><span class="bar-val">$14.1M</span></div>
+        <div class="year-bar"><span class="year-label">2030</span><div class="bar-wrap"><div class="bar" style="width:33%;background:#1F9BDE"></div></div><span class="bar-val">$12.8M</span></div>
+        <div class="year-bar"><span class="year-label">2031</span><div class="bar-wrap"><div class="bar" style="width:21%;background:#2BB5A0"></div></div><span class="bar-val">$8.0M</span></div>
+        <div class="year-bar"><span class="year-label">2032</span><div class="bar-wrap"><div class="bar" style="width:28%;background:#2BB5A0"></div></div><span class="bar-val">$10.8M</span></div>
+        <div class="year-bar"><span class="year-label">2033</span><div class="bar-wrap"><div class="bar" style="width:100%;background:#2BB5A0"></div></div><span class="bar-val">$38.4M</span></div>
+      </div>
+    </div>
+
+    <div class="comment">Alamar (Grupo Valor) representa el ingreso más crítico a corto plazo — entre el 34% y 48% del flujo total en 2026–2030. Su cronograma está contractualmente definido pero depende del desempeño financiero del promotor.</div>
+  </div>
+
+  <!-- FLUJO DE CAJA -->
+  <div id="tab-flujo" class="section">
+    <div class="card">
+      <div class="card-title">Ingresos por proyecto 2026–2033 (USD)</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Proyecto</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th><th class="num">2031–33</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td>Alamar<span class="tag blue">Principal</span></td><td class="num">8,087,339</td><td class="num">5,763,800</td><td class="num">5,000,000</td><td class="num">5,067,700</td><td class="num">5,491,900</td><td class="num">10,617,520</td><td class="num">40,028,259</td></tr>
+            <tr><td>Marina Gardens</td><td class="num">2,187,903</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2,187,903</td></tr>
+            <tr><td>Velamar Village</td><td class="num">2,185,360</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2,185,360</td></tr>
+            <tr><td>Riverside</td><td class="num">1,988,245</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1,988,245</td></tr>
+            <tr><td>Velamar III</td><td class="num">1,893,051</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1,893,051</td></tr>
+            <tr><td>Marina Village 600</td><td class="num">—</td><td class="num">—</td><td class="num">1,006,819</td><td class="num">3,308,120</td><td class="num">—</td><td class="num">—</td><td class="num">4,314,939</td></tr>
+            <tr><td>Marina Village 700</td><td class="num">—</td><td class="num">2,180,802</td><td class="num">2,973,821</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">5,154,624</td></tr>
+            <tr><td>Marina Village 800/900</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2,455,580</td><td class="num">4,018,222</td><td class="num">4,687,925</td><td class="num">11,161,727</td></tr>
+            <tr><td>Riverfront MD7</td><td class="num">—</td><td class="num">3,957,515</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">3,957,515</td></tr>
+            <tr><td>Antara</td><td class="num">—</td><td class="num">—</td><td class="num">1,072,000</td><td class="num">1,121,000</td><td class="num">1,114,000</td><td class="num">2,693,000</td><td class="num">6,000,000</td></tr>
+            <tr><td>Ribera</td><td class="num">—</td><td class="num">—</td><td class="num">3,029,200</td><td class="num">3,029,200</td><td class="num">3,029,200</td><td class="num">9,087,597</td><td class="num">18,175,197</td></tr>
+            <tr><td>MD-2 / SF-2 / MF-3 / MD-5<span class="tag green">2033</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">31,341,455</td><td class="num">31,341,455</td></tr>
+            <tr class="total"><td>Total ingresos</td><td class="num">16,816,891</td><td class="num">11,902,117</td><td class="num">13,081,840</td><td class="num">14,981,599</td><td class="num">13,653,321</td><td class="num">58,427,497</td><td class="num">128,863,268</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <div class="card-title">Flujo neto del periodo</div>
+        <table>
+          <thead><tr><th>Año</th><th class="num">Ingresos</th><th class="num">Amortiz.</th><th class="num">Flujo libre</th></tr></thead>
+          <tbody>
+            <tr><td>2026</td><td class="num">$16.8M</td><td class="num">$16.7M</td><td class="num" style="color:#F0A030;font-weight:600">$84K</td></tr>
+            <tr><td>2027</td><td class="num">$11.9M</td><td class="num">$3.3M</td><td class="num" style="color:#2BB5A0;font-weight:600">$8.6M</td></tr>
+            <tr><td>2028</td><td class="num">$13.1M</td><td class="num">$0.9M</td><td class="num" style="color:#2BB5A0;font-weight:600">$12.2M</td></tr>
+            <tr><td>2029</td><td class="num">$15.0M</td><td class="num">$0.9M</td><td class="num" style="color:#2BB5A0;font-weight:600">$14.1M</td></tr>
+            <tr><td>2030</td><td class="num">$13.7M</td><td class="num">$0.8M</td><td class="num" style="color:#2BB5A0;font-weight:600">$12.8M</td></tr>
+            <tr><td>2031</td><td class="num">$8.8M</td><td class="num">$0.8M</td><td class="num" style="color:#2BB5A0;font-weight:600">$8.0M</td></tr>
+            <tr><td>2032</td><td class="num">$11.0M</td><td class="num">$0.3M</td><td class="num" style="color:#2BB5A0;font-weight:600">$10.8M</td></tr>
+            <tr><td>2033</td><td class="num">$38.6M</td><td class="num">$0.2M</td><td class="num" style="color:#2BB5A0;font-weight:600">$38.4M</td></tr>
+            <tr class="total"><td>Total</td><td class="num">$128.9M</td><td class="num">$23.9M</td><td class="num">$104.9M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Flujo acumulado</div>
+        <div style="margin-top:4px">
+          <div class="year-bar"><span class="year-label">2026</span><div class="bar-wrap"><div class="bar" style="width:0.1%;background:#1F9BDE"></div></div><span class="bar-val">$84K</span></div>
+          <div class="year-bar"><span class="year-label">2027</span><div class="bar-wrap"><div class="bar" style="width:8%;background:#1F9BDE"></div></div><span class="bar-val">$8.7M</span></div>
+          <div class="year-bar"><span class="year-label">2028</span><div class="bar-wrap"><div class="bar" style="width:20%;background:#1F9BDE"></div></div><span class="bar-val">$20.9M</span></div>
+          <div class="year-bar"><span class="year-label">2029</span><div class="bar-wrap"><div class="bar" style="width:33%;background:#1F9BDE"></div></div><span class="bar-val">$35.0M</span></div>
+          <div class="year-bar"><span class="year-label">2030</span><div class="bar-wrap"><div class="bar" style="width:46%;background:#2BB5A0"></div></div><span class="bar-val">$47.8M</span></div>
+          <div class="year-bar"><span class="year-label">2031</span><div class="bar-wrap"><div class="bar" style="width:53%;background:#2BB5A0"></div></div><span class="bar-val">$55.8M</span></div>
+          <div class="year-bar"><span class="year-label">2032</span><div class="bar-wrap"><div class="bar" style="width:63%;background:#2BB5A0"></div></div><span class="bar-val">$66.5M</span></div>
+          <div class="year-bar"><span class="year-label">2033</span><div class="bar-wrap"><div class="bar" style="width:100%;background:#2BB5A0"></div></div><span class="bar-val">$104.9M</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTAS E INVENTARIO -->
+  <div id="tab-ventas" class="section">
+    <div class="metric-row">
+      <div class="metric accent">
+        <div class="label">Unidades disponibles</div>
+        <div class="value">6</div>
+        <div class="sub">Producto terminado en venta</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Por vender</div>
+        <div class="value">$3.7M</div>
+        <div class="sub">Inventario sin comprometer</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Ya vendido por cobrar</div>
+        <div class="value">$8.2M</div>
+        <div class="sub">Cartera comprometida activa</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Inventario producto terminado</div>
+      <table>
+        <thead><tr><th>Proyecto</th><th class="num">Unidades</th><th class="num">Por vender</th><th class="num">Ya vendido (por cobrar)</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Marina Gardens</td><td class="num">3</td><td class="num">$2,086,100</td><td class="num">$3,770,429</td><td><span class="tag blue">En venta</span></td></tr>
+          <tr><td>Riverside</td><td class="num">2</td><td class="num">$1,353,040</td><td class="num">$2,108,678</td><td><span class="tag blue">En venta</span></td></tr>
+          <tr><td>Velamar Village</td><td class="num">1</td><td class="num">$297,000</td><td class="num">$2,360,327</td><td><span class="tag blue">En venta</span></td></tr>
+          <tr class="total"><td>Total</td><td class="num">6</td><td class="num">$3,736,140</td><td class="num">$8,239,434</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="comment">El $8.2M ya vendido (por cobrar) es cartera comprometida — menor riesgo que el inventario disponible. El $3.7M en inventario es el que aún requiere esfuerzo comercial.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Proyección de flujo — futuros proyectos 2026–2030</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Proyecto</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td>Alamar<span class="tag blue">Ancla</span></td><td class="num">8,087,339</td><td class="num">5,763,800</td><td class="num">5,000,000</td><td class="num">5,067,700</td><td class="num">5,491,900</td><td class="num">29,410,739</td></tr>
+            <tr><td>Marina Village 600</td><td class="num">—</td><td class="num">—</td><td class="num">1,006,819</td><td class="num">3,308,120</td><td class="num">—</td><td class="num">4,314,939</td></tr>
+            <tr><td>Marina Village 700</td><td class="num">—</td><td class="num">2,180,802</td><td class="num">2,973,821</td><td class="num">—</td><td class="num">—</td><td class="num">5,154,624</td></tr>
+            <tr><td>Marina Village 800/900</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2,455,580</td><td class="num">4,018,222</td><td class="num">6,473,802</td></tr>
+            <tr><td>Riverfront MD7</td><td class="num">—</td><td class="num">3,957,515</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">3,957,515</td></tr>
+            <tr><td>Antara</td><td class="num">—</td><td class="num">—</td><td class="num">1,072,000</td><td class="num">1,121,000</td><td class="num">1,114,000</td><td class="num">3,307,000</td></tr>
+            <tr><td>Ribera</td><td class="num">—</td><td class="num">—</td><td class="num">3,029,200</td><td class="num">3,029,200</td><td class="num">3,029,200</td><td class="num">9,087,599</td></tr>
+            <tr class="total"><td>Total ingresos</td><td class="num">8,087,339</td><td class="num">11,902,117</td><td class="num">13,081,840</td><td class="num">14,981,599</td><td class="num">13,653,321</td><td class="num">61,706,217</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="comment">Nota: La tabla de flujos en Slide 3 del informe original incluye adicionalmente Marina Gardens, Riverside, Velamar Village y Velamar III en 2026 (producto terminado ya en cobro), que esta vista no desglosa por ser cartera existente.</div>
+    </div>
+  </div>
+
+  <!-- FINANCIAMIENTO -->
+  <div id="tab-deuda" class="section">
+    <div class="metric-row">
+      <div class="metric accent">
+        <div class="label">Deuda total actual</div>
+        <div class="value">$8.87M</div>
+        <div class="sub">Saldo vigente</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Deuda infraestructura</div>
+        <div class="value">$7.13M</div>
+        <div class="sub">Cancelar en 2026</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Nuevos interinos</div>
+        <div class="value">$11.9M</div>
+        <div class="sub">A contratar próximos 12 meses</div>
+      </div>
+      <div class="metric accent">
+        <div class="label">Deuda permanente</div>
+        <div class="value">$1.49M</div>
+        <div class="sub">Sports Club · vence 2035</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Deuda de infraestructura — a cancelar en 2026</div>
+      <table>
+        <thead><tr><th>Facilidad</th><th>Entidad</th><th>Tasa</th><th>Vence</th><th class="num">Monto original</th><th class="num">Saldo actual</th></tr></thead>
+        <tbody>
+          <tr><td>Infraestructura Tramo I</td><td>Global Bank</td><td>5.25% + 1% Feci</td><td>12/06/2026</td><td class="num">$14,099,464</td><td class="num" style="color:#E05050;font-weight:600">$5,601,645</td></tr>
+          <tr><td>Infraestructura Tramo II</td><td>Global Bank</td><td>5.5% + 1% Feci</td><td>12/07/2026</td><td class="num">$4,525,781</td><td class="num" style="color:#E05050;font-weight:600">$1,124,278</td></tr>
+          <tr><td>Capital de trabajo</td><td>BGeneral</td><td>7.5% + 1% Feci</td><td>11/16/2027</td><td class="num">$600,000</td><td class="num" style="color:#F0A030;font-weight:600">$401,964</td></tr>
+          <tr class="total"><td colspan="4">Total infraestructura</td><td class="num">$19,225,245</td><td class="num">$7,127,886</td></tr>
+        </tbody>
+      </table>
+      <div class="comment warn">⚠ El flujo de caja proyectado amortiza $10.55M a Global Bank en 2026, vs saldo visible de $6.73M. La diferencia (~$3.8M) correspondería a intereses capitalizados acumulados del Tramo I. Este monto debe cuantificarse explícitamente en el informe.</div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <div class="card-title">Deuda interinos</div>
+        <table>
+          <thead><tr><th>Proyecto</th><th>Entidad</th><th class="num">Saldo</th></tr></thead>
+          <tbody>
+            <tr><td>Riverside (Casa Modelo)</td><td>BGeneral · 7%+1%</td><td class="num">$251,701</td></tr>
+            <tr class="total"><td colspan="2">Total · vence 10/2026</td><td class="num">$251,701</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Otras deudas (permanentes)</div>
+        <table>
+          <thead><tr><th>Facilidad</th><th>Tasa</th><th class="num">Saldo</th></tr></thead>
+          <tbody>
+            <tr><td>Buenaventura Sport Club</td><td>7.25% + 1% Feci</td><td class="num">$1,490,894</td></tr>
+            <tr class="total"><td colspan="2">Vence julio 2035</td><td class="num">$1,490,894</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Financiamientos a contratar — próximos 12 meses</div>
+      <table>
+        <thead><tr><th>Proyecto</th><th>Tipo</th><th class="num">Monto estimado</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td>Marina Village Torre 700</td><td>Interino</td><td class="num">$10,300,000</td><td>—</td></tr>
+          <tr><td>Riverfront</td><td>Interino</td><td class="num">$908,385</td><td>—</td></tr>
+          <tr><td>Velamar Village (Lotes 4 y 5)</td><td>Interino</td><td class="num">$650,000</td><td>—</td></tr>
+          <tr><td>Antara</td><td>Interino</td><td class="num">N/a</td><td>Fianzas 40% · pendiente estructurar</td></tr>
+          <tr class="total"><td colspan="2">Preliminar por contratar</td><td class="num">$11,858,385</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MASTER PLAN -->
+  <div id="tab-masterplan" class="section">
+    <div class="metric-row">
+      <div class="metric" style="border-top:3px solid #60C0F0">
+        <div class="label">Antara</div>
+        <div class="value" style="font-size:16px">2026–2031</div>
+        <div class="sub">Flujo total: $6.0M</div>
+      </div>
+      <div class="metric" style="border-top:3px solid #E8C840">
+        <div class="label">Torre 700</div>
+        <div class="value" style="font-size:16px">2026–2028</div>
+        <div class="sub">Interino: $10.3M</div>
+      </div>
+      <div class="metric" style="border-top:3px solid #E89060">
+        <div class="label">Riverfront MD7</div>
+        <div class="value" style="font-size:16px">2026–2027</div>
+        <div class="sub">Flujo en 2027: $4.0M</div>
+      </div>
+      <div class="metric" style="border-top:3px solid #80B850">
+        <div class="label">Alamar Torres</div>
+        <div class="value" style="font-size:16px">2026–2033</div>
+        <div class="sub">Flujo total: $40.0M</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Línea de tiempo de proyectos</div>
+      <div class="timeline-wrap">
+        <div style="display:flex;gap:4px;margin-bottom:8px;padding-left:150px">
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2026</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2027</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2028</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2029</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2030</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2031</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2032</div>
+          <div style="flex:1;font-size:11px;color:#8A94A6;text-align:center;font-weight:500">2033</div>
+        </div>
+        <div class="tl-row"><div class="tl-name">Antara</div><div class="tl-track"><div class="tl-bar" style="left:0;width:87.5%;background:#60C0F0;color:#0C447C">2026–2031</div></div></div>
+        <div class="tl-row"><div class="tl-name">Torre 700</div><div class="tl-track"><div class="tl-bar" style="left:0;width:37.5%;background:#E8C840;color:#633806">2026–2028</div></div></div>
+        <div class="tl-row"><div class="tl-name">Riverfront MD7</div><div class="tl-track"><div class="tl-bar" style="left:0;width:25%;background:#E89060;color:#4A1B0C">2026–27</div></div></div>
+        <div class="tl-row"><div class="tl-name">Alamar Torres</div><div class="tl-track"><div class="tl-bar" style="left:0;width:100%;background:#80B850;color:#173404">2026–2033</div></div></div>
+        <div class="tl-row"><div class="tl-name">Alamar Villas</div><div class="tl-track"><div class="tl-bar" style="left:14.3%;width:37.5%;background:#A0CC70;color:#173404">2027–2029</div></div></div>
+        <div class="tl-row"><div class="tl-name">Resto libre</div><div class="tl-track"><div class="tl-bar" style="left:14.3%;width:85.7%;background:#E090C0;color:#4B1528">2027–2033 (MD-2, SF-2, MF-3, MD-5)</div></div></div>
+      </div>
+      <div class="comment">"Resto libre 2027–2033" corresponde a los proyectos MD-2 ($7.8M), SF-2 ($8.5M), MF-3 ($3.0M) y MD-5 ($12.0M) que generan flujo en 2033 según el flujo de caja. Total: $31.3M.</div>
+    </div>
+  </div>
+
+  <!-- CRONOGRAMA ALAMAR -->
+  <div id="tab-alamar" class="section">
+    <div class="card">
+      <div class="card-title">Cronograma de pagos por torre — Alamar / Grupo Valor (USD)</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Torre</th><th class="num">2025 ✓</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th><th class="num">2032</th><th class="num">2033</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td>Torre 600<span class="tag green">Activa</span></td><td class="num" style="color:#A0AABB">3,050,000</td><td class="num">5,113,839</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">8,163,839</td></tr>
+            <tr><td>Torre 700<span class="tag blue">En constr.</span></td><td class="num" style="color:#A0AABB">500,000</td><td class="num">2,973,500</td><td class="num">2,500,000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">5,973,500</td></tr>
+            <tr><td>Torre 500</td><td class="num" style="color:#A0AABB">—</td><td class="num">—</td><td class="num">2,050,300</td><td class="num">5,000,000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">7,050,300</td></tr>
+            <tr><td>Torre 400</td><td class="num" style="color:#A0AABB">—</td><td class="num">—</td><td class="num">500,000</td><td class="num">—</td><td class="num">5,067,700</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">5,567,700</td></tr>
+            <tr><td>Torre 300</td><td class="num" style="color:#A0AABB">—</td><td class="num">—</td><td class="num">500,000</td><td class="num">—</td><td class="num">—</td><td class="num">5,205,400</td><td class="num">—</td><td class="num">—</td><td class="num">5,705,400</td></tr>
+            <tr><td>Torre 200</td><td class="num" style="color:#A0AABB">—</td><td class="num">—</td><td class="num">213,500</td><td class="num">—</td><td class="num">—</td><td class="num">286,500</td><td class="num">5,861,420</td><td class="num">—</td><td class="num">6,361,420</td></tr>
+            <tr><td>Torre 100</td><td class="num" style="color:#A0AABB">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">500,000</td><td class="num">4,256,100</td><td class="num">4,756,100</td></tr>
+            <tr class="total"><td>Total</td><td class="num" style="color:#A0AABB">3,550,000</td><td class="num">8,087,339</td><td class="num">5,763,800</td><td class="num">5,000,000</td><td class="num">5,067,700</td><td class="num">5,491,900</td><td class="num">6,361,420</td><td class="num">4,256,100</td><td class="num">43,578,259</td></tr>
+        </tbody>
+        </table>
+      </div>
+      <div class="comment">Los $3.55M de 2025 ya fueron cobrados. El saldo pendiente 2026–2033 es $40.0M, consistente con el flujo de caja proyectado.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Concentración Alamar vs flujo total proyectado (2026–2030)</div>
+      <div style="margin-top:8px">
+        <div class="dep-bar"><span class="dep-label">2026</span><div class="dep-track"><div class="dep-fill" style="width:48%;background:#1F9BDE"></div></div><span class="dep-val" style="font-size:12px;color:#414A5B">48% del flujo total</span></div>
+        <div class="dep-bar"><span class="dep-label">2027</span><div class="dep-track"><div class="dep-fill" style="width:48%;background:#1F9BDE"></div></div><span class="dep-val" style="font-size:12px;color:#414A5B">48% del flujo total</span></div>
+        <div class="dep-bar"><span class="dep-label">2028</span><div class="dep-track"><div class="dep-fill" style="width:38%;background:#1F9BDE"></div></div><span class="dep-val" style="font-size:12px;color:#414A5B">38% del flujo total</span></div>
+        <div class="dep-bar"><span class="dep-label">2029</span><div class="dep-track"><div class="dep-fill" style="width:34%;background:#1F9BDE"></div></div><span class="dep-val" style="font-size:12px;color:#414A5B">34% del flujo total</span></div>
+        <div class="dep-bar"><span class="dep-label">2030</span><div class="dep-track"><div class="dep-fill" style="width:40%;background:#1F9BDE"></div></div><span class="dep-val" style="font-size:12px;color:#414A5B">40% del flujo total</span></div>
+      </div>
+      <div class="comment warn">⚠ Riesgo de concentración: Alamar representa entre el 34% y 48% de los ingresos proyectados en 2026–2030. El cronograma está contractualmente fijo pero depende de la situación financiera de Grupo Valor.</div>
+    </div>
+  </div>
+
+  <!-- GAPS A RESOLVER -->
+  <div id="tab-gaps" class="section">
+    <div class="card">
+      <div class="card-title">Puntos a aclarar antes de compartir el informe</div>
+      <table class="gap-table">
+        <thead><tr><th>#</th><th>Slides</th><th>Tema</th><th>Descripción</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>3 vs 7</td>
+            <td>Amortización Global Bank</td>
+            <td>El flujo amortiza $10.55M pero el saldo visible es $6.73M. Diferencia de ~$3.8M no explicada cuantitativamente. El informe menciona intereses capitalizados del Tramo I pero no los cuantifica.</td>
+            <td><span class="priority p-high">Alta</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>3</td>
+            <td>Deuda DTB</td>
+            <td>El flujo incluye $531,940/año desde 2027 bajo "Deuda DTB". Este concepto no aparece explicado ni desglosado en la slide de financiamiento (Slide 7). Total implicado: ~$2.66M.</td>
+            <td><span class="priority p-high">Alta</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>5 vs 3</td>
+            <td>Marina Gardens por cobrar vs flujo</td>
+            <td>Marina Gardens tiene $3.77M por cobrar pero solo $2.19M aparece en el flujo 2026, y cero en años siguientes. ~$1.6M sin explicación. ¿Se cobra en un año no visible? ¿Se netea contra un interino?</td>
+            <td><span class="priority p-high">Alta</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>7</td>
+            <td>Interino Antara sin monto</td>
+            <td>Antara aparece en la tabla de nuevos interinos sin monto definido (N/a), pero tiene flujo asignado desde 2028. Se debe aclarar si el financiamiento está pendiente de estructurar o ya confirmado.</td>
+            <td><span class="priority p-med">Media</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>9 vs 3</td>
+            <td>"Resto libre" sin identificar</td>
+            <td>El Master Plan menciona "Resto libre 2027–2033" sin indicar qué proyectos específicos cubre. En el flujo de caja aparecen MD-2, SF-2, MF-3 y MD-5 generando $31.3M en 2033. No hay conexión explícita entre ambas slides.</td>
+            <td><span class="priority p-med">Media</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="comment danger">Los puntos 1, 2 y 3 son prioritarios — afectan directamente la confiabilidad de los números ante un inversionista. Se recomienda resolverlos antes de compartir el informe con MEM Capital.</div>
+  </div>
+
+</div>
+
+<footer>Antrim Trading, S.A. · Agro Playa Blanca · Informe Abril 2026 · Análisis preparado con Claude (Anthropic)</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
